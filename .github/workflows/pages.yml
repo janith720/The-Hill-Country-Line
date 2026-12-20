@@ -1,0 +1,52 @@
+name: Deploy to GitHub Pages
+
+# A static export of the site (npm run build:pages), published with GitHub Pages.
+# Repo setting needed once: Settings → Pages → Build and deployment → Source: "GitHub Actions".
+# A fork, a renamed repo or a custom domain can set the repository variables PAGES_BASE_PATH ('/' for none, as on a
+# custom domain) and PAGES_SITE_URL (Settings → Secrets and variables → Actions → Variables).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build:pages
+        env:
+          GITHUB_PAGES: 'true'
+          PAGES_BASE_PATH: ${{ vars.PAGES_BASE_PATH || '/The-Hill-Country-Line' }}
+          PAGES_SITE_URL: ${{ vars.PAGES_SITE_URL || 'https://janith720.github.io/The-Hill-Country-Line' }}
+      # Serve folders such as _next/ as they are, without Jekyll.
+      - run: touch out/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

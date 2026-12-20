@@ -3,6 +3,7 @@
 import { useEffect, useRef, type MouseEvent, type RefObject } from 'react'
 import { altitudeAt, coolerThanSeaLevel, kmAt, nextStopAt, roundElevation, roundKm, stopStations } from '@/data/line'
 import { ui } from '@/data/ui'
+import { withBase } from '@/lib/basePath'
 import { T, useLang, useT } from '@/lib/i18n'
 import { pick } from '@/lib/text'
 import { formatInt, profilePath, profilePointAtU, profileX, profileY } from '@/lib/rideHud'
@@ -158,7 +159,7 @@ export function InstrumentStrip() {
             {STOPS.map((st) => (
               <a
                 key={st.slug}
-                href={`/#${st.slug}`}
+                href={withBase(`/#${st.slug}`)}
                 data-slug={st.slug}
                 data-close={st.close ? 'true' : undefined}
                 data-label={st.y > 0.5 ? 'above' : 'below'}

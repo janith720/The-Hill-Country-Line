@@ -88,6 +88,23 @@ The final report was given in chat on 2026-12-20, and the main points are below.
 
 **Server on :3000:** this is now the PRODUCTION server (`npm run build && npm run start -- -p 3000`), started by the main session on 2026-12-20 so the user can share it through ngrok. The earlier dev server broke over ngrok because Next 16 blocks dev resources (`/_next/hmr`, dev chunks) for non-localhost hosts unless they're listed in `allowedDevOrigins`, and the free ngrok subdomain changes each run. After any code change, re-run the build and restart the server.
 
+## GitHub Pages (2026-12-20)
+
+The user chose GitHub Pages over Vercel for https://janith720.github.io/The-Hill-Country-Line/ (repo janith720/The-Hill-Country-Line, branch main).
+- **Build:** `npm run build:pages` (scripts/build-pages.mjs) makes a static export into `out/`.
+  - Config: `GITHUB_PAGES=true` gives output export, basePath `/The-Hill-Country-Line`, trailingSlash, unoptimized images, and Cache Components and partialPrefetching OFF.
+  - It moves `src/proxy.ts` aside and adds `dynamic='force-static'` to the 5 metadata routes, then always restores both.
+  - The normal build is unchanged.
+- **Deploy:** `.github/workflows/pages.yml` builds and deploys on every push to main.
+- **Hand-built URLs:** `src/lib/basePath.ts` provides `withBase()` for URLs not built through next/link.
+- **Tested:** a local smoke test under the sub-path passed 10/10 (`e2e/pages-export.spec.ts`, which runs only when `PAGES_URL` is set). Typecheck, lint and 174 unit tests pass.
+- **WARNING:** `build:pages` writes `.next` too (Next ignores distDir for the build in export mode), so don't run it locally while `npm run start` is serving.
+- **Limits on Pages:**
+  - Unknown station URLs get the styled 404.html.
+  - robots.txt is under the sub-path, so search engines ignore it.
+  - The generated icon and OG images have no file extension, so their content type may be wrong.
+- **Not yet done (needs the user):** set Settings → Pages → Source to "GitHub Actions", then commit and push. Nothing has been committed by Claude.
+
 ## Stage notes
 
 - **2026-12-19, stage 1a (setup and data logic): done.** Typecheck, lint, 40/40 unit tests and build pass, and `npm audit --omit=dev` finds 0 vulnerabilities. Installed: next 16.5.3, react 19.3.1, typescript 6.0.3 (pinned ~6.0.3), three 0.187.0, fiber 9.8.2, drei 10.7.9, vitest 5.1.2 and playwright 1.66.1. Curve length 1000.62 and Demodara clearance 7.561. Findings from the Next docs are in AGENTS.md.

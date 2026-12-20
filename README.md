@@ -24,6 +24,7 @@ npm run dev  # http://localhost:3000
 | --- | --- |
 | `npm run dev` | Development server |
 | `npm run build` | Production build |
+| `npm run build:pages` | Static export for GitHub Pages, into `out/` (see below) |
 | `npm run start` | Serve the production build |
 | `npm run typecheck` | `next typegen && tsc --noEmit` |
 | `npm run lint` | ESLint (`eslint .`) |
@@ -99,6 +100,39 @@ Never call the status "live". Prefer official notices and national newspapers.
 4. `src/lib/pacing.ts`: the dwell in the pacing table, and the expected ranges in `src/data/content.test.ts`.
 5. `src/three/cameras.ts`: the camera keyframes at the stop and its `parkedShots` entry for the station page.
 6. Optionally `src/data/geo.ts` (map position) and a stamp drawing in `src/lib/stampArt.ts`.
+
+## Deploy to GitHub Pages
+
+The workflow `.github/workflows/pages.yml` builds a static export (`npm run build:pages`) and publishes it.
+
+1. On GitHub, in the repo: **Settings → Pages → Build and deployment → Source: "GitHub Actions"** (once).
+2. Push to `main`, or run **Deploy to GitHub Pages** by hand from the **Actions** tab.
+3. The site appears at <https://janith720.github.io/The-Hill-Country-Line/> when the run finishes.
+
+What is different on Pages (GitHub Pages only serves files, so there is no Next.js server):
+
+- **No proxy.** An unknown station address such as `/station/kandy` gets GitHub's 404 page, which is the site's own
+  "This train doesn't stop here" page (`out/404.html`), so it looks the same.
+- **Cache Components and Partial Prefetching are off** in that build only, because Next does not support them with a
+  static export. Every page is still prerendered at build time.
+- `next.config.ts` switches on `GITHUB_PAGES=true`: `output: 'export'`, the `/The-Hill-Country-Line` base path,
+  trailing slashes (`/map/`) and unoptimized images. `scripts/build-pages.mjs` moves `src/proxy.ts` aside and marks
+  the metadata routes (sitemap, robots, icons, Open Graph images) `force-static` for the build, then puts both back.
+- `robots.txt` is served at `/The-Hill-Country-Line/robots.txt`. Search engines only read it at a domain's root, so it
+  only takes effect on a custom domain. The generated icons and Open Graph images have no file extension, and GitHub
+  Pages serves such files without an image content type.
+
+**A custom domain or a different repo name:** in the repo, set **Settings → Secrets and variables → Actions →
+Variables**: `PAGES_BASE_PATH` (the sub-path, e.g. `/my-repo`, or `/` for none, as on a custom domain) and
+`PAGES_SITE_URL` (the full public URL, e.g. `https://example.com` or `https://you.github.io/my-repo`). If you set
+`siteUrl` in `src/data/site.ts`, it is used instead of `PAGES_SITE_URL`, so include the sub-path there too.
+
+To try the export locally: `PAGES_SITE_URL=https://janith720.github.io/The-Hill-Country-Line npm run build:pages`,
+then serve a folder that contains `out/` under the name `The-Hill-Country-Line` (for example
+`python3 -m http.server 3801` from that folder) and open <http://localhost:3801/The-Hill-Country-Line/>. The smoke
+test runs with `PAGES_URL=http://localhost:3801/The-Hill-Country-Line/ npx playwright test pages-export` (it is
+skipped without `PAGES_URL`). The export build always writes its build files to `.next`, so don't run it while
+`npm run start` is serving from the same folder.
 
 ## Personal details
 

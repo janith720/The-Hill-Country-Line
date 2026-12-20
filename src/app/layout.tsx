@@ -4,8 +4,9 @@ import { Suspense } from 'react'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { SceneHostLoader } from '@/components/SceneHostLoader'
-import { site } from '@/data/site'
+import { BASE_PATH, withBase } from '@/lib/basePath'
 import { LangProvider } from '@/lib/i18n'
+import { siteBase } from '@/lib/seo'
 import './globals.css'
 
 const yaldevi = Yaldevi({
@@ -33,10 +34,19 @@ const notoTamil = Noto_Sans_Tamil({
 })
 
 export const metadata: Metadata = {
-  // Canonical and Open Graph URLs resolve against this; without a site URL it falls back to localhost (PROMPT.md §15).
-  metadataBase: new URL(site.siteUrl || 'http://localhost:3000'),
+  // Canonical and Open Graph URLs resolve against this (its path, e.g. the GitHub Pages sub-path, is kept); without a
+  // site URL it falls back to localhost (PROMPT.md §15).
+  metadataBase: new URL(siteBase()),
   title: 'Udarata: The Hill Country Line',
   description: 'An interactive 3D train ride through Sri Lanka’s hill country, from Nanu Oya to Badulla.',
+  // Under a base path (the GitHub Pages build) Turbopack links the generated apple-icon without it, so both icons are
+  // listed by hand there; an explicit `icons` replaces the file-based ones. Normal builds use the files as they are.
+  ...(BASE_PATH && {
+    icons: {
+      icon: { url: withBase('/icon.svg'), type: 'image/svg+xml', sizes: 'any' },
+      apple: { url: withBase('/apple-icon'), type: 'image/png', sizes: '180x180' },
+    },
+  }),
 }
 
 /**

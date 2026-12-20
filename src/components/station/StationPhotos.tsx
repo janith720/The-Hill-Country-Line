@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import type { Photo } from '@/data/types'
 import { ui } from '@/data/ui'
+import { withBase } from '@/lib/basePath'
 import { T, useT } from '@/lib/i18n'
 import { fillTemplate } from '@/lib/text'
 
@@ -18,7 +19,7 @@ export function StationPhotos({ photos }: { photos: readonly Photo[] }) {
     <figure key={p.src} className={large ? 'station-photo station-photo--large' : 'station-photo'}>
       <div className="station-photo-frame">
         <Image
-          src={p.src}
+          src={withBase(p.src)}
           alt={t(p.alt)}
           fill
           sizes={large ? '(min-width: 48rem) 44rem, 100vw' : '(min-width: 48rem) 14rem, 45vw'}

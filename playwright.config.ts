@@ -1,7 +1,8 @@
 import { defineConfig, devices } from '@playwright/test'
 
-// PW_BASE_URL points the tests at an already running server (e.g. `next dev`) and skips the build.
-const external = process.env.PW_BASE_URL
+// PW_BASE_URL points the tests at an already running server (e.g. `next dev`) and skips the build. So does PAGES_URL,
+// for the GitHub Pages export smoke test (e2e/pages-export.spec.ts).
+const external = process.env.PW_BASE_URL || process.env.PAGES_URL
 const baseURL = external || 'http://localhost:3000'
 
 export default defineConfig({

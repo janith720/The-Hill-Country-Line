@@ -4,6 +4,7 @@ node_modules/
 # next.js
 .next/
 out/
+.pages-build/
 build/
 next-env.d.ts
 *.tsbuildinfo

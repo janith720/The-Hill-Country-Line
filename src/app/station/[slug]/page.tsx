@@ -7,6 +7,7 @@ import { stopSlugs, type StopSlug } from '@/data/line'
 import { site } from '@/data/site'
 import { stationContentBySlug, stations } from '@/data/stations'
 import type { Station } from '@/data/types'
+import { pageUrl } from '@/lib/seo'
 
 /** The five stops are prerendered; any other slug is turned away (src/proxy.ts answers it with a real 404). */
 export function generateStaticParams() {
@@ -38,7 +39,7 @@ function stationJsonLd(st: Station) {
     name: st.name.en,
     alternateName: [st.name.si, st.name.ta].filter(Boolean),
     description: st.tagline.en,
-    url: new URL(`/station/${st.slug}`, site.siteUrl || 'http://localhost:3000').toString(),
+    url: pageUrl(`/station/${st.slug}`),
     address: { '@type': 'PostalAddress', addressCountry: 'LK' },
     ...(geo && { geo: { '@type': 'GeoCoordinates', latitude: geo.lat, longitude: geo.lon } }),
     additionalProperty: [
