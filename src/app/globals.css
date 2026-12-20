@@ -1,0 +1,2652 @@
+@import 'tailwindcss';
+
+/* Brand tokens (PROMPT.md §14). Components should use the semantic tokens below. */
+:root {
+  --night: #0f1a1c;
+  --pine: #1d3331;
+  --cream: #f3ead6;
+  --ink: #1b2422;
+  --brass: #d9a441;
+  --tea: #5f8a4c;
+  --signal: #b5402f;
+
+  /* Light reading surfaces (default). */
+  --surface: #f3ead6;
+  --surface-raised: #fbf5e7;
+  --text: #1b2422;
+  --text-soft: #4d5a55;
+  --line: #d9a441;
+  --accent-text: #7a5410;
+  --running: #3f6a30;
+  --closed: #a03524;
+
+  color-scheme: light;
+}
+
+/* Dark reading surfaces: explicit choice... */
+:root[data-theme='dark'] {
+  --surface: #0f1a1c;
+  --surface-raised: #1d3331;
+  --text: #f3ead6;
+  --text-soft: #b9c2b6;
+  --line: #d9a441;
+  --accent-text: #e6b95c;
+  --running: #8bb873;
+  --closed: #ee8d7a;
+
+  color-scheme: dark;
+}
+
+/* ...or system preference when the choice is "system" (or nothing is stored). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']):not([data-theme='dark']) {
+    --surface: #0f1a1c;
+    --surface-raised: #1d3331;
+    --text: #f3ead6;
+    --text-soft: #b9c2b6;
+    --line: #d9a441;
+    --accent-text: #e6b95c;
+    --running: #8bb873;
+    --closed: #ee8d7a;
+
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-night: var(--night);
+  --color-pine: var(--pine);
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --color-brass: var(--brass);
+  --color-tea: var(--tea);
+  --color-signal: var(--signal);
+
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-text: var(--text);
+  --color-text-soft: var(--text-soft);
+  --color-line: var(--line);
+  --color-accent-text: var(--accent-text);
+  --color-running: var(--running);
+  --color-closed: var(--closed);
+
+  --font-display: var(--font-yaldevi), var(--font-noto-sinhala), system-ui, sans-serif;
+  --font-sans: var(--font-geist), var(--font-noto-sinhala), var(--font-noto-tamil), system-ui, sans-serif;
+  --font-sinhala: var(--font-noto-sinhala), var(--font-yaldevi), system-ui, sans-serif;
+  --font-tamil: var(--font-noto-tamil), system-ui, sans-serif;
+}
+
+/* Base rules sit in the base layer so Tailwind utilities (e.g. font-display) can override them. */
+@layer base {
+  /* The base colour lives on <html>; <body> stays transparent so a canvas at a
+     negative z-index is never hidden (PROMPT.md §7, §19). */
+  html {
+    background-color: var(--night);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: transparent;
+    color: var(--text);
+    font-family: var(--font-geist), var(--font-noto-sinhala), var(--font-noto-tamil), system-ui, sans-serif;
+    font-size: 1.0625rem; /* 17px */
+    line-height: 1.6;
+    min-height: 100svh;
+  }
+
+  @media (min-width: 48rem) {
+    body {
+      font-size: 1.125rem; /* 18px */
+    }
+  }
+
+  :lang(si) {
+    font-family: var(--font-noto-sinhala), var(--font-yaldevi), system-ui, sans-serif;
+    line-height: 1.8;
+  }
+
+  :lang(ta) {
+    font-family: var(--font-noto-tamil), system-ui, sans-serif;
+    line-height: 1.8;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brass);
+    outline-offset: 2px;
+  }
+}
+
+/* Shared sizes for the fixed chrome: the header, and the instrument strip (plus the phone's safe area). */
+:root {
+  --header-h: 3.5rem;
+  --strip-h: 7.5rem;
+  --strip-total: calc(var(--strip-h) + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --strip-h: 5.5rem;
+  }
+}
+
+@layer components {
+  /* ---------- Site header (PROMPT.md §3) ---------- */
+  .site-header {
+    transition: transform 450ms cubic-bezier(0.3, 0.6, 0.3, 1);
+  }
+  /* On the ride it slides away while scrolling down; any keyboard focus inside brings it back. */
+  .site-header[data-hidden='true']:not(:focus-within) {
+    transform: translateY(-100%);
+  }
+
+  .skip-link {
+    position: fixed;
+    left: 0.75rem;
+    top: 0.5rem;
+    z-index: 60;
+    padding: 0.75rem 1rem;
+    border-radius: 0.375rem;
+    background: var(--cream);
+    color: var(--ink);
+    transform: translateY(-200%);
+  }
+  .skip-link:focus {
+    transform: none;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border-radius: 0.375rem;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  @media (max-width: 47.99rem) {
+    .btn-primary,
+    .btn-secondary {
+      padding: 0 0.875rem;
+      font-size: 0.9375rem;
+    }
+  }
+  .btn-primary {
+    background: var(--brass);
+    color: var(--ink);
+  }
+  .btn-primary:hover {
+    background: #e6b95c;
+  }
+  .btn-secondary {
+    border: 1px solid color-mix(in srgb, var(--cream) 55%, transparent);
+    color: var(--cream);
+  }
+  .btn-secondary:hover {
+    border-color: var(--cream);
+  }
+
+  /* ---------- The ride's scroll track (PROMPT.md §6) ----------
+     Tall, native scrolling, no snapping. Captions and station signs are sections placed at their s range: the
+     section starts where the page is scrolled at s0 and is one screen taller than its range, so a sticky
+     full-screen pin inside stays on screen from s0 to s1. */
+  .ride-track {
+    --ride-h: 1200svh;
+    position: relative;
+    display: block;
+    height: var(--ride-h);
+    outline: none;
+    /* Caption gradients run off the screen edge; clip (not hidden) keeps the sticky pins working. */
+    overflow-x: clip;
+  }
+
+  @media (max-width: 640px) {
+    .ride-track {
+      --ride-h: 900svh;
+    }
+  }
+
+  .ride-range {
+    position: absolute;
+    inset-inline: 0;
+    top: calc((var(--ride-h) - 100svh) * var(--s0, 0));
+    height: calc((var(--ride-h) - 100svh) * (var(--s1, 0) - var(--s0, 0)) + 100svh);
+    pointer-events: none;
+  }
+
+  .ride-pin {
+    position: sticky;
+    top: 0;
+    display: flex;
+    height: 100svh;
+    pointer-events: none;
+  }
+
+  /* ---------- Captions: lower left on desktop, lower third on phones ---------- */
+  .ride-pin--caption {
+    align-items: flex-end;
+    padding: 0 0.75rem calc(var(--strip-total) + 0.5rem);
+  }
+  /* At Badulla the footer appears above the strip; keep the last caption clear of it. */
+  .ride-pin--end {
+    /* RideOverlay measures the footer (--ride-footer-h, strip included): a long Sinhala line wraps it taller. */
+    padding-bottom: max(calc(var(--strip-total) + 5.5rem), calc(var(--ride-footer-h, 0px) + 0.5rem));
+  }
+  .ride-end-title {
+    font-family: var(--font-yaldevi), var(--font-noto-sinhala), sans-serif;
+    font-size: 1.5rem;
+    line-height: 1.3;
+  }
+
+  .ride-caption {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: 34rem;
+    padding: 0.75rem 0.5rem 0.25rem;
+    color: var(--cream);
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
+    pointer-events: auto;
+    opacity: var(--o, 1);
+  }
+  /* A soft dark gradient behind the words, not a card: it runs under the strip and off the screen edge, and fades
+     out above and to the right, so the scene stays in view over any weather. */
+  .ride-caption::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -5rem -1rem calc(-1 * (var(--strip-total) + 1rem)) -1rem;
+    background: linear-gradient(
+      to top,
+      rgb(15 26 28 / 0.9) 0%,
+      rgb(15 26 28 / 0.82) 55%,
+      rgb(15 26 28 / 0.45) 80%,
+      rgb(15 26 28 / 0) 100%
+    );
+    pointer-events: none;
+  }
+  .ride-caption-text {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+  .ride-caption-text:lang(si) {
+    line-height: 1.8;
+  }
+
+  @media (min-width: 48rem) {
+    .ride-pin--caption {
+      padding: 0 1rem calc(var(--strip-total) + 1rem) 2rem;
+    }
+    .ride-pin--end {
+      padding-bottom: max(calc(var(--strip-total) + 4rem), calc(var(--ride-footer-h, 0px) + 0.75rem));
+    }
+    .ride-end-title {
+      font-size: 1.875rem;
+    }
+    .ride-caption {
+      padding: 1rem 0 0.5rem;
+    }
+    .ride-caption::before {
+      inset: -6rem -12rem calc(-1 * (var(--strip-total) + 1rem)) -4rem;
+      background: radial-gradient(
+        farthest-side at 0% 100%,
+        rgb(15 26 28 / 0.88) 0%,
+        rgb(15 26 28 / 0.78) 50%,
+        rgb(15 26 28 / 0.4) 78%,
+        rgb(15 26 28 / 0) 100%
+      );
+    }
+    .ride-caption-text {
+      font-size: 1.25rem;
+    }
+  }
+
+  /* With JavaScript, hidden captions take no pointer and their links no focus. */
+  .ride-track[data-js='true'] [data-on='false'] .ride-caption {
+    pointer-events: none;
+  }
+  .ride-track[data-js='true'] [data-on='false'] a {
+    visibility: hidden;
+  }
+
+  /* ---------- Station moment: the enamel sign (PROMPT.md §6, §14). Cream in every mode. ---------- */
+  .ride-pin--sign {
+    align-items: flex-start;
+    justify-content: center;
+    padding: max(calc(var(--header-h) + 3.75rem), 37svh) 0.75rem 0;
+  }
+  @media (min-width: 48rem) {
+    .ride-pin--sign {
+      justify-content: flex-start;
+      padding: calc(var(--header-h) + 4.5rem) 1rem 0 2rem;
+    }
+  }
+
+  .station-sign {
+    width: min(21rem, 100%);
+    color: var(--ink);
+    pointer-events: auto;
+    filter: drop-shadow(0 10px 24px rgb(0 0 0 / 0.35));
+    transition:
+      opacity 1100ms ease,
+      transform 1600ms cubic-bezier(0.16, 0.84, 0.3, 1);
+  }
+  .ride-track[data-js='true'] .ride-moment:not([data-active]) .station-sign {
+    opacity: 0;
+    transform: translateY(3rem);
+    pointer-events: none;
+  }
+  .ride-track[data-js='true'] .ride-moment:not([data-active]) a {
+    visibility: hidden;
+  }
+  /* Calm mode and reduced motion: a plain fade, nothing moves. */
+  .ride-track[data-calm='true'] .ride-moment .station-sign {
+    transform: none !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ride-track .ride-moment .station-sign {
+      transform: none !important;
+    }
+  }
+
+  .station-sign-plate {
+    padding: 0.875rem 1rem 0.75rem;
+    border-radius: 0.375rem 0.375rem 0 0;
+    background: var(--cream);
+    box-shadow:
+      inset 0 0 0 4px var(--cream),
+      inset 0 0 0 5.5px var(--ink);
+    text-align: center;
+  }
+  .station-sign-si {
+    margin: 0;
+    font-family: var(--font-yaldevi), var(--font-noto-sinhala), sans-serif;
+    font-size: 2.125rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .station-sign-ta {
+    margin: 0;
+    font-family: var(--font-noto-tamil), sans-serif;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+  .station-sign-en {
+    margin: 0.125rem 0 0;
+    font-family: var(--font-yaldevi), sans-serif;
+    font-size: 1.625rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+  .station-sign-body {
+    padding: 0.75rem 1rem 1rem;
+    border-top: 2px solid var(--brass);
+    border-radius: 0 0 0.375rem 0.375rem;
+    background: #fbf5e7;
+  }
+  .station-sign-figures {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+    color: #4d5a55;
+  }
+  .station-sign-figures > span {
+    display: block;
+  }
+  .station-sign-figures-short {
+    display: none;
+  }
+  .station-sign-line {
+    margin: 0.375rem 0 0.75rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+  .station-sign-line:lang(si) {
+    line-height: 1.8;
+  }
+  .station-sign-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border-radius: 0.375rem;
+    background: var(--ink);
+    color: var(--cream);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  .station-sign-cta:hover {
+    background: var(--pine);
+  }
+
+  @media (max-width: 47.99rem) {
+    .station-sign {
+      width: min(21rem, 100%);
+    }
+    .station-sign-plate {
+      padding: 0.4rem 0.75rem 0.3rem;
+    }
+    .station-sign-si {
+      font-size: 1.5rem;
+      line-height: 1.4;
+    }
+    .station-sign-ta {
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+    .station-sign-en {
+      font-size: 1.125rem;
+    }
+    .station-sign-body {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 0.25rem 0.75rem;
+      padding: 0.5rem 0.75rem 0.5rem;
+    }
+    /* The full figures stay for screen readers; phones show the short line beside the button. */
+    .station-sign-figures {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .station-sign-figures-short {
+      display: block;
+      margin: 0;
+      font-size: 0.75rem;
+      line-height: 1.4;
+      font-variant-numeric: tabular-nums;
+      color: #4d5a55;
+    }
+    .station-sign-line {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      margin: 0;
+      font-size: 0.875rem;
+      line-height: 1.4;
+    }
+    .station-sign-cta {
+      padding: 0 0.75rem;
+      font-size: 0.875rem;
+    }
+    /* The crowded end of the line: the caption carries the story, and the sign moves up out of the way. */
+    .ride-track[data-end='true'] .station-sign-line {
+      display: none;
+    }
+    .ride-track[data-end='true'] .ride-pin--sign {
+      padding-top: calc(var(--header-h) + 3.75rem);
+    }
+    .ride-footer {
+      font-size: 0.75rem;
+    }
+  }
+  /* RideOverlay sets data-tight when a sign would run into its caption (short screens, long Sinhala text). */
+  .ride-moment[data-tight] .station-sign-line {
+    display: none;
+  }
+  .ride-moment[data-tight='up'] .ride-pin--sign {
+    padding-top: calc(var(--header-h) + 6.75rem);
+  }
+
+  /* ---------- Ride footer: at the end of the track, shown after Badulla ---------- */
+  .ride-footer {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 1;
+    padding: 0.75rem 1rem calc(var(--strip-total) + 0.25rem);
+    background: linear-gradient(to top, rgb(15 26 28 / 0.9) 60%, rgb(15 26 28 / 0));
+    color: var(--cream);
+    transition:
+      opacity 900ms ease,
+      visibility 900ms;
+  }
+  @media (min-width: 48rem) {
+    .ride-footer {
+      padding-inline: 2rem;
+    }
+  }
+  .ride-track[data-js='true']:not([data-end='true']) .ride-footer {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  /* ---------- Ride controls (PROMPT.md §6, §10) ---------- */
+  /* The controls and, under them, at most one small note. */
+  .ride-corner {
+    position: fixed;
+    top: calc(var(--header-h) + 0.5rem);
+    right: 0.5rem;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+    max-width: calc(100% - 1rem);
+    /* The boxes are click-through; only the buttons and the note take taps (the sign's link can sit beside them). */
+    pointer-events: none;
+  }
+  .ride-corner .ride-btn,
+  .ride-corner .ride-controls-views,
+  .ride-note {
+    pointer-events: auto;
+  }
+  .ride-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.375rem;
+  }
+  .ride-note {
+    width: min(21rem, 100%);
+    padding: 0.75rem 0.875rem;
+    border: 1px solid rgb(217 164 65 / 0.55);
+    border-radius: 0.5rem;
+    background: rgb(15 26 28 / 0.92);
+    color: var(--cream);
+    box-shadow: 0 10px 24px rgb(0 0 0 / 0.3);
+  }
+  .ride-note-text {
+    margin: 0 0 0.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+  .ride-note-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+  .ride-note-btn {
+    min-height: 2.75rem;
+    padding: 0 0.875rem;
+    border: 1px solid rgb(243 234 214 / 0.3);
+    border-radius: 0.375rem;
+    color: var(--cream);
+    font-size: 0.875rem;
+  }
+  .ride-note-btn:hover {
+    border-color: var(--cream);
+  }
+  .ride-note-btn--primary {
+    border-color: var(--cream);
+    background: var(--cream);
+    color: var(--ink);
+  }
+  .ride-note-btn--primary:hover {
+    background: #fff;
+  }
+  /* Small phones: Night, Sound and Calm become a column of icon buttons on the right (their names stay for screen
+     readers), so the controls keep to one row above the sign; the sign leaves room for that column. The note sits
+     below the sign. */
+  @media (max-width: 420px) {
+    .ride-controls-extra {
+      flex-direction: column;
+      align-items: flex-end;
+      flex-basis: 100%;
+    }
+    .ride-controls-extra .ride-btn {
+      width: 2.75rem;
+      padding: 0;
+    }
+    .ride-btn-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .ride-note {
+      position: fixed;
+      top: max(42svh, 19rem);
+      left: 0.75rem;
+      width: calc(100% - 4.75rem);
+    }
+    .ride-pin--sign {
+      justify-content: flex-start;
+    }
+    .ride-moment .station-sign {
+      width: min(21rem, calc(100% - 3.75rem));
+    }
+  }
+  .ride-controls-views {
+    display: flex;
+    padding: 2px;
+    border: 1px solid rgb(243 234 214 / 0.14);
+    border-radius: 0.5rem;
+    background: rgb(15 26 28 / 0.78);
+    backdrop-filter: blur(6px);
+  }
+  .ride-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0 0.625rem;
+    border-radius: 0.375rem;
+    color: var(--cream);
+    font-size: 0.8125rem;
+    line-height: 1;
+  }
+  .ride-btn:hover {
+    color: #fff;
+  }
+  .ride-btn[aria-pressed='true'] {
+    background: var(--cream);
+    color: var(--ink);
+  }
+  .ride-btn--solo {
+    border: 1px solid rgb(243 234 214 / 0.14);
+    background: rgb(15 26 28 / 0.78);
+    backdrop-filter: blur(6px);
+  }
+  .ride-btn--solo[aria-pressed='true'] {
+    border-color: var(--brass);
+    background: rgb(15 26 28 / 0.9);
+    color: var(--brass);
+    /* A bar under the label, so "on" is shown by shape as well as colour. */
+    box-shadow: inset 0 -3px 0 var(--brass);
+  }
+  .ride-controls-extra {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: inherit;
+  }
+  .ride-btn[hidden] {
+    display: none;
+  }
+  @media (min-width: 48rem) {
+    .ride-corner {
+      right: 1rem;
+    }
+    .ride-controls {
+      gap: 0.5rem;
+    }
+    .ride-btn {
+      padding: 0 0.875rem;
+      font-size: 0.875rem;
+    }
+  }
+
+  /* ---------- Instrument strip (PROMPT.md §6): the brass elevation profile and live figures ---------- */
+  .instrument-strip {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 30;
+    /* Grows if a long line wraps; InstrumentStrip writes the real height to --strip-total for the captions. */
+    min-height: var(--strip-total);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    border-top: 1px solid rgb(217 164 65 / 0.28);
+    background: linear-gradient(to top, rgb(15 26 28 / 0.94), rgb(15 26 28 / 0.8));
+    backdrop-filter: blur(6px);
+    color: var(--cream);
+  }
+  .instrument-strip-inner {
+    display: flex;
+    flex-direction: column;
+    padding: 0.375rem 0.75rem 0.375rem;
+  }
+  .strip-profile {
+    position: relative;
+    flex: none;
+    height: 2.5rem;
+    margin: 0 0.75rem;
+  }
+  .strip-train {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    will-change: transform;
+  }
+  .strip-train > span {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0.875rem;
+    height: 0.5rem;
+    margin: -0.25rem 0 0 -0.4375rem;
+    border-radius: 2px;
+    background: var(--cream);
+    box-shadow:
+      0 0 0 2px var(--night),
+      0 0 10px rgb(243 234 214 / 0.6);
+  }
+  .strip-stop {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    color: var(--cream);
+  }
+  /* Stops a few km apart (Ella and Demodara) get narrower targets on phones so they never overlap. */
+  .strip-stop[data-close='true'] {
+    width: 1.625rem;
+  }
+  .strip-stop-dot {
+    width: 0.625rem;
+    height: 0.625rem;
+    border: 2px solid var(--brass);
+    border-radius: 50%;
+    background: var(--night);
+  }
+  .strip-stop[aria-current] .strip-stop-dot,
+  .strip-stop:hover .strip-stop-dot {
+    background: var(--brass);
+  }
+  .strip-stop-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .strip-figures {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: baseline;
+    gap: 0 1rem;
+    margin-top: 0.125rem;
+  }
+  .strip-figures p {
+    margin: 0;
+  }
+  .strip-label {
+    margin-right: 0.375rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    color: rgb(243 234 214 / 0.72);
+  }
+  .strip-value {
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .strip-value--name {
+    font-family: var(--font-yaldevi), var(--font-noto-sinhala), sans-serif;
+  }
+  .strip-next {
+    text-align: right;
+  }
+  .strip-minor {
+    grid-column: 1 / -1;
+    font-size: 0.75rem;
+    line-height: 1.35;
+    color: rgb(243 234 214 / 0.78);
+  }
+  .strip-minor > span {
+    display: block;
+  }
+  .strip-minor :lang(si) {
+    line-height: 1.35;
+  }
+  .strip-minor > .strip-sep {
+    display: none;
+  }
+
+  @media (min-width: 48rem) {
+    .instrument-strip-inner {
+      flex-direction: row-reverse;
+      align-items: center;
+      gap: 2rem;
+      padding: 0.5rem 2rem;
+    }
+    .strip-profile {
+      flex: 1;
+      height: 3.75rem;
+      margin: 0 1rem;
+    }
+    .strip-stop[data-close='true'] {
+      width: 2.75rem;
+    }
+    .strip-stop-name {
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
+      top: 2.1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.75rem;
+      line-height: 1;
+      color: rgb(243 234 214 / 0.8);
+    }
+    .strip-stop-name :lang(si),
+    .strip-stop-name :lang(ta) {
+      line-height: 1;
+    }
+    /* Low stations (right of the profile) carry their name above the dot, clear of the strip's bottom edge. */
+    .strip-stop[data-label='above'] .strip-stop-name {
+      top: auto;
+      bottom: 2.1rem;
+    }
+    .strip-stop[aria-current] .strip-stop-name {
+      color: var(--brass);
+    }
+    .strip-figures {
+      flex: none;
+      width: 24rem;
+      grid-template-columns: auto 1fr;
+      gap: 0 1.25rem;
+    }
+    .strip-value {
+      font-size: 1.25rem;
+    }
+    .strip-next {
+      text-align: left;
+    }
+  }
+
+  /* Without JavaScript nothing drives the scene, so the track becomes a plain column: signs and captions in ride
+     order, each readable, with no sticky pins stacking on top of one another. */
+  @media (scripting: none) {
+    .ride-track {
+      height: auto;
+      padding: calc(var(--header-h) + 1.5rem) 0 calc(var(--strip-total) + 2rem);
+    }
+    .ride-range {
+      position: relative;
+      top: auto;
+      height: auto;
+    }
+    .ride-pin,
+    .ride-pin--caption,
+    .ride-pin--end,
+    .ride-pin--sign {
+      position: static;
+      height: auto;
+      padding: 1rem 1rem 1rem 2rem;
+    }
+    .ride-track .ride-footer {
+      position: static;
+      padding-bottom: 1.5rem;
+      background: none;
+    }
+    .ride-caption::before {
+      display: none;
+    }
+    .ride-corner,
+    .ride-loading {
+      display: none;
+    }
+  }
+
+  /* ---------- First-load overlay (PROMPT.md §7 Loading and fallback): small, click-through, never a trap ---------- */
+  .ride-loading {
+    position: fixed;
+    left: 50%;
+    top: 42%;
+    z-index: 25;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    width: 15rem;
+    padding: 1rem 1.25rem 0.875rem;
+    border: 1px solid rgb(217 164 65 / 0.4);
+    border-radius: 0.5rem;
+    background: rgb(15 26 28 / 0.88);
+    color: var(--cream);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: opacity 600ms ease;
+  }
+  .ride-loading[data-state='hiding'] {
+    opacity: 0;
+  }
+  .ride-loading[data-state='done'] {
+    display: none;
+  }
+  .ride-loading-name {
+    margin: 0;
+    font-family: var(--font-yaldevi), var(--font-noto-sinhala), sans-serif;
+    font-size: 0.9375rem;
+    text-align: center;
+  }
+  .ride-loading-train {
+    offset-path: path('M0 38 C 22 24, 40 8, 62 8 S 100 24, 120 38');
+    offset-rotate: auto;
+    offset-anchor: 16px 0;
+    animation: ride-loading-cross 4.5s ease-in-out infinite;
+  }
+  .ride-loading-bar {
+    width: 100%;
+    height: 2px;
+    overflow: hidden;
+    background: rgb(243 234 214 / 0.15);
+  }
+  .ride-loading-bar span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--brass);
+    transform-origin: left;
+    animation: ride-loading-progress 6s cubic-bezier(0.2, 0.6, 0.3, 1) forwards;
+  }
+  @keyframes ride-loading-cross {
+    from {
+      offset-distance: 8%;
+    }
+    to {
+      offset-distance: 92%;
+    }
+  }
+  @keyframes ride-loading-progress {
+    from {
+      transform: scaleX(0.04);
+    }
+    to {
+      transform: scaleX(0.92);
+    }
+  }
+  .ride-track[data-calm='true'] ~ .ride-loading .ride-loading-train,
+  .ride-track[data-calm='true'] ~ .ride-loading .ride-loading-bar span {
+    animation: none;
+  }
+  .ride-track[data-calm='true'] ~ .ride-loading .ride-loading-train {
+    offset-distance: 50%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ride-loading-train,
+    .ride-loading-bar span {
+      animation: none !important;
+    }
+    .ride-loading-train {
+      offset-distance: 50%;
+    }
+    .ride-loading-bar span {
+      transform: scaleX(0.5);
+    }
+  }
+
+  /* ---------- The ride without WebGL: illustrated hills (SvgFallback) ---------- */
+  .svg-fallback {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      var(--fb-sky-top, #5f7f8c) 0%,
+      var(--fb-sky-mid, #9db4b4) 40%,
+      var(--fb-sky-horizon, #dfe3d2) 68%
+    );
+  }
+  .svg-fallback-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .svg-fallback-ground {
+    display: none;
+  }
+  .svg-fallback-rows {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  /* Station pages: the train stands in the top of the page, above the sign and the veil. */
+  .svg-fallback[data-parked] .svg-fallback-art {
+    transform: translateY(-38%);
+  }
+  .svg-fallback[data-parked] .svg-fallback-ground {
+    display: block;
+    position: absolute;
+    inset: calc(62% - 1px) 0 0;
+    background: var(--fb-bank);
+  }
+  /* Tall screens: the land and train sit in the upper part, as the 3D camera frames them, clear of the captions. */
+  @media (max-aspect-ratio: 1/1) {
+    .svg-fallback:not([data-parked]) .svg-fallback-art {
+      height: 68%;
+    }
+    .svg-fallback:not([data-parked]) .svg-fallback-ground {
+      display: block;
+      position: absolute;
+      inset: calc(68% - 1px) 0 0;
+      background: var(--fb-bank);
+    }
+  }
+
+  /* Calm mode: the veil the camera fades through between fixed views. */
+  .calm-veil {
+    position: absolute;
+    inset: 0;
+    background: var(--night);
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@layer components {
+  /* ---------- Station pages (PROMPT.md §8): the parked scene under a light veil, then a solid reading surface ---------- */
+
+  /* The station's sky behind the canvas, shown until the scene's first frame (and if WebGL is missing). */
+  .station-sky {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background: linear-gradient(to bottom, var(--sky-top) 0%, var(--sky-mid) 45%, var(--sky-horizon) 72%);
+  }
+  .station-hero {
+    height: 70svh;
+    min-height: 22rem;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--surface) 8%, transparent) 0%,
+      transparent 30%,
+      color-mix(in srgb, var(--surface) 30%, transparent) 62%,
+      color-mix(in srgb, var(--surface) 85%, transparent) 88%,
+      var(--surface) 100%
+    );
+  }
+  .station-body {
+    /* flow-root: the sign's negative margin must not pull the surface up over the scene. */
+    display: flow-root;
+    position: relative;
+    padding-bottom: 4rem;
+    background: var(--surface);
+    color: var(--text);
+    outline: none;
+  }
+
+  /* The sign: cream enamel in both modes, larger than on the ride, its shadow tinted by the station's light. */
+  .station-sign--page {
+    position: relative;
+    width: min(32rem, calc(100% - 2.5rem));
+    margin: -12rem auto 0;
+    filter: drop-shadow(0 16px 30px color-mix(in srgb, var(--station-accent, #d9a441) 40%, rgb(0 0 0 / 0.4)));
+    transition: none;
+  }
+  .station-sign--page .station-sign-plate {
+    padding: 1.25rem 1.5rem 1rem;
+  }
+  .station-sign--page .station-sign-si {
+    font-size: clamp(2.5rem, 10vw, 3.75rem);
+    line-height: 1.35;
+  }
+  .station-sign--page .station-sign-ta {
+    font-size: clamp(1.125rem, 4.5vw, 1.5rem);
+    line-height: 1.5;
+  }
+  .station-sign--page .station-sign-en {
+    font-size: clamp(1.875rem, 7.5vw, 2.75rem);
+  }
+  .station-sign-page-body {
+    padding: 0.75rem 1.5rem 1rem;
+    border-top: 2px solid var(--brass);
+    border-radius: 0 0 0.375rem 0.375rem;
+    background: #fbf5e7;
+    color: var(--ink);
+    text-align: center;
+  }
+  .station-sign-page-figures {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 1.25rem;
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    color: #4d5a55;
+  }
+  .station-tagline {
+    margin: 0.375rem 0 0;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .station-tagline:lang(si) {
+    line-height: 1.8;
+  }
+
+  .station-column {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+
+  /* The route line as divider: the real elevation profile, with this station's marker. */
+  .route-divider {
+    position: relative;
+    height: 1.75rem;
+    margin: 2.75rem 0 0;
+  }
+  .route-divider svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .route-divider-marker {
+    position: absolute;
+    left: calc(var(--x) * 100%);
+    top: calc(var(--y) * 100%);
+    width: 0.75rem;
+    height: 0.75rem;
+    margin: -0.375rem 0 0 -0.375rem;
+    border: 2px solid var(--text);
+    border-radius: 50%;
+    background: var(--station-accent, var(--brass));
+    box-shadow: 0 0 0 3px var(--surface);
+  }
+
+  .station-section {
+    margin-top: 2.75rem;
+  }
+  .station-h2 {
+    margin: 0 0 1rem;
+    font-family: var(--font-yaldevi), var(--font-noto-sinhala), sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .station-h3 {
+    margin: 0 0 0.25rem;
+    font-family: var(--font-yaldevi), var(--font-noto-sinhala), sans-serif;
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .station-h2 :lang(si),
+  .station-h2:lang(si),
+  .station-h3:lang(si),
+  .station-surprise :lang(si) {
+    font-family: var(--font-yaldevi), var(--font-noto-sinhala), sans-serif;
+  }
+  @media (min-width: 48rem) {
+    .station-h2 {
+      font-size: 1.75rem;
+    }
+  }
+
+  /* Body text 17-18 px (from <body>), 60-70 characters a line. */
+  .station-prose p,
+  .station-window,
+  .station-places,
+  .station-place > p {
+    max-width: 65ch;
+  }
+  .station-prose p {
+    margin: 0 0 1rem;
+  }
+
+  /* "Disputed" / "Legend": the word says it, the border is only decoration. */
+  .claim-badge {
+    display: inline-block;
+    margin-left: 0.125rem;
+    padding: 0 0.4rem;
+    border: 1px solid currentColor;
+    border-radius: 0.25rem;
+    color: var(--accent-text);
+    font-family: var(--font-geist), var(--font-noto-sinhala), sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    vertical-align: 0.15em;
+    cursor: help;
+  }
+  .claim-badge :lang(si) {
+    line-height: 1.5;
+  }
+
+  .station-surprise {
+    max-width: 32em;
+    margin: 0;
+    font-family: var(--font-yaldevi), var(--font-noto-sinhala), sans-serif;
+    font-size: clamp(1.5rem, 5vw, 2.125rem);
+    line-height: 1.35;
+  }
+  .station-surprise :lang(si) {
+    line-height: 1.6;
+  }
+  .station-attribution {
+    margin: 0.875rem 0 0;
+    color: var(--text-soft);
+    font-size: 0.9375rem;
+  }
+
+  .station-window {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .station-window > li {
+    margin: 0 0 1rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--line);
+  }
+  .station-window p {
+    margin: 0;
+  }
+  .station-side {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--accent-text);
+  }
+
+  @media (min-width: 48rem) {
+    .station-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 2.5rem;
+    }
+  }
+  .station-places {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .station-place {
+    margin: 0 0 1.25rem;
+  }
+  .station-place > p {
+    margin: 0;
+  }
+
+  .station-photos {
+    display: grid;
+    gap: 1rem;
+  }
+  .station-photo {
+    margin: 0;
+  }
+  .station-photo-frame {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: 0.375rem;
+    background: var(--surface-raised);
+  }
+  .station-photo-caption {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+  }
+  .station-photo-strip {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(11rem, 1fr);
+    gap: 0.75rem;
+    overflow-x: auto;
+  }
+
+  .station-sources {
+    margin-top: 1.5rem;
+  }
+  .station-sources > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    font-family: var(--font-yaldevi), var(--font-noto-sinhala), sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  /* Flex hides the native marker: draw a chevron that turns when the list opens. */
+  .station-sources > summary {
+    list-style: none;
+  }
+  .station-sources > summary::-webkit-details-marker {
+    display: none;
+  }
+  .station-sources > summary::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    margin: 0 0.25rem 0 0.125rem;
+    border-right: 2px solid var(--accent-text);
+    border-bottom: 2px solid var(--accent-text);
+    transform: rotate(-45deg);
+    transition: transform 300ms ease;
+  }
+  .station-sources[open] > summary::before {
+    transform: rotate(45deg);
+  }
+  .station-sources ol {
+    margin: 0.5rem 0 0;
+    padding-left: 1.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .station-sources li {
+    margin: 0 0 0.625rem;
+  }
+  .station-sources a {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+  .station-sources a:hover {
+    color: var(--accent-text);
+  }
+
+  .station-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.75rem;
+    margin-top: 2.5rem;
+  }
+  .station-adjacent {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    width: 100%;
+    margin: 0;
+    padding: 1.25rem 0 0;
+    border-top: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+    list-style: none;
+  }
+  .station-adjacent-next {
+    grid-column: 2;
+    text-align: right;
+  }
+  .station-adjacent-link {
+    display: inline-flex;
+    flex-direction: column;
+    min-height: 2.75rem;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .station-adjacent-label {
+    font-size: 0.8125rem;
+    color: var(--text-soft);
+  }
+  .station-adjacent-name {
+    font-family: var(--font-yaldevi), var(--font-noto-sinhala), sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+  .station-adjacent-link:hover .station-adjacent-name {
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 4px;
+  }
+
+  /* ---------- Not found: the same enamel sign, on a reading surface ---------- */
+  .not-found-sign {
+    width: min(36rem, 100%);
+    margin: 0;
+  }
+  .station-sign--page .not-found-title {
+    font-size: clamp(1.5rem, 6vw, 2.25rem);
+    letter-spacing: 0.02em;
+    text-transform: none;
+  }
+  .not-found-sign .station-sign-si {
+    font-size: clamp(1.5rem, 6.5vw, 2.25rem);
+  }
+
+  /* ---------- Reading pages: shared intro, column and next step (/map, /how-it-was-built) ---------- */
+  .reading-page {
+    display: flow-root;
+    min-height: 100svh;
+    padding: calc(var(--header-h) + 2.5rem) 0 4rem;
+    background: var(--surface);
+    color: var(--text);
+    outline: none;
+  }
+  .reading-intro,
+  .reading-column {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+  .reading-h1 {
+    margin: 0;
+    font-family: var(--font-yaldevi), var(--font-noto-sinhala), sans-serif;
+    font-size: clamp(2.25rem, 7vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.15;
+  }
+  .reading-lede {
+    max-width: 60ch;
+    margin: 1rem 0 0;
+    color: var(--text-soft);
+    font-size: 1.1875rem;
+    line-height: 1.55;
+  }
+  .reading-lede:lang(si) {
+    line-height: 1.8;
+  }
+  .reading-next {
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+  }
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 1.125rem;
+    border: 1.5px solid var(--line);
+    border-radius: 0.375rem;
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .btn-outline:hover {
+    border-color: var(--accent-text);
+    color: var(--accent-text);
+  }
+
+  /* ---------- /map ---------- */
+  .map-figure {
+    max-width: 84rem;
+    margin: 2rem auto 0;
+    padding: 0 1.25rem;
+  }
+  .map-view {
+    position: relative;
+    isolation: isolate;
+    height: clamp(20rem, 62svh, 44rem);
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--line) 40%, transparent);
+    border-radius: 0.5rem;
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--surface-raised) 90%, #9db4b4 10%), var(--surface-raised));
+  }
+  .map-view-note {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    color: var(--text-soft);
+  }
+  .map-view-note--static {
+    max-width: 60ch;
+    margin: 0;
+    padding: 1rem 1.25rem;
+    border-left: 2px solid var(--line);
+    background: var(--surface-raised);
+  }
+  .map-figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-top: 0.75rem;
+    color: var(--text-soft);
+    font-size: 0.9375rem;
+  }
+  .map-exaggeration {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .map-orbit-toggle {
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border: 1.5px solid var(--line);
+    border-radius: 0.375rem;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .map-orbit-toggle[aria-pressed='true'] {
+    background: var(--brass);
+    color: var(--ink);
+  }
+  .map-scene,
+  .map-labels {
+    position: absolute;
+    inset: 0;
+  }
+  .map-labels {
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .map-label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    visibility: hidden;
+    padding: 0.125rem 0.4rem;
+    border-radius: 0.25rem;
+    background: var(--cream);
+    box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+    color: var(--ink);
+    font-family: var(--font-geist), sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+  }
+  .map-label--later {
+    border: 1px dashed var(--ink);
+    background: color-mix(in srgb, var(--cream) 80%, transparent);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .map-explore {
+    display: grid;
+    gap: 2rem;
+    max-width: 84rem;
+    margin: 2.75rem auto 0;
+    padding: 0 1.25rem;
+  }
+  @media (min-width: 64rem) {
+    .map-explore {
+      grid-template-columns: minmax(0, 1fr) 20rem;
+      align-items: start;
+    }
+    .map-panel {
+      position: sticky;
+      top: calc(var(--header-h) + 1.5rem);
+      margin-top: 3.25rem;
+    }
+  }
+  .map-profile {
+    min-width: 0;
+  }
+  .map-profile-svg {
+    display: block;
+    overflow: visible;
+    font-family: var(--font-geist), var(--font-noto-sinhala), sans-serif;
+  }
+  .map-axis text {
+    fill: var(--text-soft);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .map-axis .map-axis-title {
+    fill: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .map-grid {
+    stroke: color-mix(in srgb, var(--text-soft) 20%, transparent);
+    stroke-width: 1;
+  }
+  .map-axis-base {
+    fill: none;
+    stroke: var(--text-soft);
+    stroke-width: 1;
+  }
+  .map-break {
+    stroke: color-mix(in srgb, var(--text-soft) 55%, transparent);
+    stroke-dasharray: 3 4;
+  }
+  .map-axis .map-break-label {
+    font-style: italic;
+  }
+  .map-profile-area {
+    fill: color-mix(in srgb, var(--brass) 16%, transparent);
+  }
+  .map-profile-later {
+    fill: none;
+    stroke: var(--text-soft);
+    stroke-dasharray: 6 5;
+    stroke-width: 2;
+    opacity: 0.8;
+  }
+  .map-profile-ride {
+    fill: none;
+    stroke: var(--line);
+    stroke-linejoin: round;
+    stroke-width: 3.5;
+  }
+  .map-profile-guide {
+    stroke: var(--accent-text);
+    stroke-dasharray: 2 3;
+    stroke-width: 1.5;
+  }
+  .map-profile-hit {
+    fill: transparent;
+    cursor: crosshair;
+    touch-action: pan-y;
+  }
+  .map-point {
+    cursor: pointer;
+    outline: none;
+  }
+  .map-point-dot {
+    fill: var(--surface);
+    stroke: var(--text);
+    stroke-width: 2;
+  }
+  .map-point[data-kind='stop'] .map-point-dot {
+    fill: var(--line);
+  }
+  .map-point[data-kind='later'] .map-point-dot {
+    stroke: var(--text-soft);
+  }
+  .map-point-ring {
+    fill: none;
+    stroke: var(--accent-text);
+    stroke-width: 2.5;
+  }
+  .map-point:focus-visible .map-point-ring {
+    stroke: var(--brass);
+    stroke-width: 4;
+  }
+  .map-point-name {
+    fill: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    paint-order: stroke;
+    stroke: var(--surface);
+    stroke-linejoin: round;
+    stroke-width: 4px;
+  }
+  .map-point-name.is-selected {
+    fill: var(--accent-text);
+    font-size: 14px;
+  }
+  .map-profile-hint {
+    max-width: 65ch;
+    margin: 0.75rem 0 0;
+    color: var(--text-soft);
+    font-size: 0.9375rem;
+  }
+
+  .map-panel {
+    padding: 1.25rem;
+    border-top: 3px solid var(--line);
+    border-radius: 0.5rem;
+    background: var(--surface-raised);
+  }
+  .map-panel-label {
+    margin: 0 0 0.75rem;
+    color: var(--accent-text);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .map-panel-plate {
+    color: var(--ink);
+  }
+  .map-panel-plate .station-sign-plate {
+    border-radius: 0.375rem;
+  }
+  .map-panel-plate .station-sign-si {
+    font-size: 1.75rem;
+  }
+  .map-panel-plate .station-sign-en {
+    font-size: 1.375rem;
+  }
+  .map-panel-figures {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    margin: 1rem 0 0;
+  }
+  .map-panel-figures dt {
+    color: var(--text-soft);
+    font-size: 0.8125rem;
+  }
+  .map-panel-figures dd {
+    margin: 0;
+    font-size: 1.25rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+  .map-panel-line {
+    margin: 0.75rem 0 0;
+  }
+  .map-panel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1.25rem 0 0;
+  }
+
+  .map-table-section {
+    margin-top: 3.5rem;
+  }
+  .map-table-wrap {
+    overflow-x: auto;
+  }
+  .map-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .map-table caption {
+    padding-bottom: 0.75rem;
+    color: var(--text-soft);
+    text-align: left;
+  }
+  .map-table th,
+  .map-table td {
+    padding: 0.5rem 0.5rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 35%, transparent);
+    text-align: left;
+    vertical-align: top;
+  }
+  .map-table thead th {
+    color: var(--text-soft);
+    font-size: 0.8125rem;
+    vertical-align: bottom;
+  }
+  .map-table .num {
+    text-align: right;
+  }
+  .map-table tr[data-kind='later'] {
+    color: var(--text-soft);
+  }
+  .map-table tr[data-kind='stop'] th {
+    color: var(--accent-text);
+  }
+  .map-source-note {
+    margin: 1rem 0 0;
+    color: var(--text-soft);
+    font-size: 0.875rem;
+  }
+  .map-source-note a {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 3px;
+  }
+
+  /* ---------- /how-it-was-built ---------- */
+  .built-chapter {
+    margin-top: 5rem;
+  }
+  .built-head {
+    margin-bottom: 1.5rem;
+  }
+  .built-kicker {
+    margin: 0 0 0.25rem;
+    color: var(--accent-text);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .built-h2 {
+    margin: 0;
+    font-family: var(--font-yaldevi), var(--font-noto-sinhala), sans-serif;
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .built-h3 {
+    margin: 0 0 0.375rem;
+    font-family: var(--font-yaldevi), var(--font-noto-sinhala), sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .built-lede {
+    max-width: 60ch;
+    margin: 0.75rem 0 0;
+    color: var(--text-soft);
+    font-size: 1.1875rem;
+    line-height: 1.55;
+  }
+  .built-lede:lang(si) {
+    line-height: 1.8;
+  }
+  .built-split {
+    display: grid;
+    gap: 2rem;
+    max-width: 84rem;
+    margin: 0 auto 1rem;
+    padding: 0 1.25rem;
+  }
+  @media (min-width: 64rem) {
+    .built-split {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 3rem;
+    }
+    .built-figure {
+      position: sticky;
+      top: calc(var(--header-h) + 1rem);
+    }
+  }
+  .built-figure {
+    margin: 0;
+  }
+  .built-view {
+    position: relative;
+    isolation: isolate;
+    height: clamp(20rem, 58svh, 36rem);
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--line) 40%, transparent);
+    border-radius: 0.5rem;
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--surface-raised) 88%, #9db4b4 12%), var(--surface-raised));
+  }
+  .built-slider {
+    display: grid;
+    gap: 0.125rem;
+    margin-top: 0.875rem;
+  }
+  .built-slider label {
+    font-weight: 600;
+  }
+  .built-slider input {
+    width: 100%;
+    min-height: 2.75rem;
+    margin: 0;
+    accent-color: var(--brass);
+    cursor: pointer;
+  }
+  .built-slider-place {
+    color: var(--accent-text);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  .built-text {
+    min-width: 0;
+  }
+  .built-claim {
+    max-width: 65ch;
+    margin: 0 0 1rem;
+  }
+  .built-steps {
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+  .built-steps > li {
+    margin: 0 0 1.25rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--line);
+  }
+  .built-steps .built-claim {
+    margin: 0;
+  }
+  .built-legend {
+    margin: 1.5rem 0 0;
+    padding: 1rem 1.25rem;
+    border-left: 3px solid var(--line);
+    border-radius: 0 0.375rem 0.375rem 0;
+    background: var(--surface-raised);
+  }
+  .built-legend .built-claim {
+    margin: 0;
+  }
+  .built-date {
+    margin: 0 0 1.5rem;
+  }
+  .built-date-years {
+    margin: 0 0 0.25rem;
+    color: var(--accent-text);
+    font-family: var(--font-yaldevi), sans-serif;
+    font-size: clamp(2.5rem, 8vw, 3.75rem);
+    font-weight: 600;
+    line-height: 1.05;
+  }
+  .built-date-years span {
+    color: var(--text-soft);
+    font-weight: 400;
+  }
+  .built-columns {
+    display: grid;
+    gap: 1.5rem;
+    margin: 0 0 1rem;
+  }
+  @media (min-width: 40rem) {
+    .built-columns {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .built-columns > div {
+    padding-top: 0.75rem;
+    border-top: 2px solid var(--line);
+  }
+  .built-columns .built-claim {
+    font-size: 0.9375rem;
+  }
+  .built-prose .built-claim {
+    margin: 0 0 1.25rem;
+  }
+  .built-fn {
+    margin-left: 0.15em;
+    font-size: 0.7em;
+    line-height: 0;
+  }
+  .built-fn a {
+    padding: 0 0.15em;
+    color: var(--accent-text);
+    text-decoration: none;
+  }
+  .built-fn a:hover {
+    text-decoration: underline;
+  }
+  .built-link {
+    margin: 1.5rem 0 0;
+  }
+  .built-text .station-attribution,
+  .built-prose .station-attribution {
+    margin: -0.5rem 0 1rem;
+  }
+
+  .built-timeline-section {
+    margin-top: 5rem;
+  }
+  .built-timeline {
+    position: relative;
+    max-width: 42rem;
+    margin: 1.75rem auto 0;
+    padding: 0 1.25rem;
+    list-style: none;
+  }
+  /* The brass route line is the timeline. */
+  .built-timeline::before {
+    content: '';
+    position: absolute;
+    top: 0.6rem;
+    bottom: 1.5rem;
+    left: calc(1.25rem + 0.375rem);
+    width: 2px;
+    background: var(--line);
+  }
+  .built-timeline-item {
+    position: relative;
+    padding: 0 0 1.75rem 2.25rem;
+  }
+  .built-timeline-item::before {
+    content: '';
+    position: absolute;
+    top: 0.5rem;
+    left: 0;
+    width: 0.875rem;
+    height: 0.875rem;
+    border: 2px solid var(--line);
+    border-radius: 50%;
+    background: var(--surface);
+  }
+  .built-timeline-year {
+    display: block;
+    color: var(--accent-text);
+    font-family: var(--font-yaldevi), sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .built-timeline-text {
+    max-width: 60ch;
+    margin: 0.125rem 0 0;
+  }
+  @media (min-width: 48rem) {
+    .built-timeline::before {
+      left: calc(1.25rem + 6.375rem);
+    }
+    .built-timeline-item {
+      display: grid;
+      grid-template-columns: 5rem 1fr;
+      gap: 2.25rem;
+      padding-left: 0;
+    }
+    .built-timeline-item::before {
+      left: 6rem;
+    }
+    .built-timeline-year {
+      text-align: right;
+    }
+    .built-timeline-text {
+      margin: 0.25rem 0 0;
+    }
+  }
+
+  /* ---------- Small phones: the ride's sign goes to the top, compact, clear of the train (cameras.ts frames the
+     train lower at the stops on tall screens) ---------- */
+  @media (max-width: 420px) {
+    .ride-pin--sign,
+    .ride-track[data-end='true'] .ride-pin--sign,
+    .ride-moment[data-tight='up'] .ride-pin--sign {
+      padding-top: calc(var(--header-h) + 3.875rem);
+    }
+    .ride-moment .station-sign-line {
+      display: none;
+    }
+    /* Clear of the plate's inset ink frame (5.5px), so the English name never sits on the rule. */
+    .ride-moment .station-sign-plate {
+      padding: 0.3rem 0.75rem 0.5rem;
+    }
+    .ride-moment .station-sign-si {
+      font-size: 1.375rem;
+      line-height: 1.25;
+    }
+    .ride-moment .station-sign-ta {
+      font-size: 0.8125rem;
+      line-height: 1.4;
+    }
+    .ride-moment .station-sign-en {
+      font-size: 1rem;
+    }
+    .ride-moment .station-sign-body {
+      padding: 0.375rem 0.625rem;
+    }
+    /* The end of the line in Sinhala: a slightly smaller caption, so more of the scene shows above it. */
+    .ride-pin--end .ride-caption-text:lang(si) {
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+    .ride-pin--end .ride-end-title:lang(si) {
+      font-size: 1.25rem;
+    }
+    /* At the end the strip right below shows the same altitude and distance (the full figures stay for screen
+       readers), so the sign keeps only its name and "Step off here", and the caption gets the room. */
+    .ride-track[data-end='true'] .ride-moment .station-sign-figures-short {
+      display: none;
+    }
+    .ride-track[data-end='true'] .ride-moment .station-sign-body {
+      grid-template-columns: 1fr;
+      justify-items: end;
+    }
+    /* Nothing is left to play at the end of the line, so Sit back steps aside and the icon column clears the
+       caption. */
+    body:has(.ride-track[data-end='true']) .ride-btn[data-control='sitback'] {
+      display: none;
+    }
+  }
+}
+
+@layer components {
+  /* ---------- Shared bits for /plan, /ticket and /about ---------- */
+  .reading-next--pair {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  button.btn-primary,
+  button.btn-outline {
+    border-style: solid;
+    font-family: inherit;
+    line-height: 1.3;
+    cursor: pointer;
+  }
+  button.btn-primary {
+    border: 0;
+  }
+  button.btn-outline {
+    background: transparent;
+  }
+  button.btn-primary:disabled,
+  button.btn-outline:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .btn-danger {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1.125rem;
+    border: 1.5px solid var(--closed);
+    border-radius: 0.375rem;
+    background: transparent;
+    color: var(--closed);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-danger:hover {
+    background: color-mix(in srgb, var(--closed) 10%, transparent);
+  }
+  .btn-text {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+    cursor: pointer;
+  }
+  .btn-text:hover {
+    color: var(--accent-text);
+  }
+  .plan-page a:not([class]),
+  .about-body a:not([class]) {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+  .plan-page a:not([class]):hover,
+  .about-body a:not([class]):hover {
+    color: var(--accent-text);
+  }
+
+  /* ---------- /plan: line status first ---------- */
+  .plan-status {
+    margin-top: 2.5rem;
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+  }
+  .plan-status-intro {
+    max-width: 65ch;
+    margin: 0;
+  }
+  .plan-checked {
+    margin: 0.75rem 0 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .plan-stale {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    margin: 1rem 0 0;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid var(--closed);
+    border-radius: 0.375rem;
+    background: color-mix(in srgb, var(--closed) 7%, var(--surface-raised));
+  }
+  .plan-stale p {
+    margin: 0;
+  }
+  .plan-stale-icon {
+    flex: none;
+    margin-top: 0.2rem;
+    color: var(--closed);
+  }
+  .plan-stale-call {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--closed);
+    text-underline-offset: 4px;
+  }
+
+  /* The diagram: the thin brass line runs down the left, a node at each station; a closed section is dashed. */
+  .plan-line {
+    margin: 1.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .plan-sec {
+    position: relative;
+    padding-left: 2.25rem;
+  }
+  .plan-sec::before {
+    content: '';
+    position: absolute;
+    top: 0.9rem;
+    bottom: -0.9rem;
+    left: calc(0.6rem - 1.5px);
+    border-left: 3px solid var(--line);
+  }
+  .plan-sec[data-last='true']::before {
+    bottom: 0.9rem;
+  }
+  .plan-sec[data-state='closed']::before {
+    border-left-style: dashed;
+    border-left-color: color-mix(in srgb, var(--closed) 70%, transparent);
+  }
+  .plan-sec[data-state='limited']::before {
+    border-left-style: dotted;
+  }
+  .plan-sec-stop {
+    position: relative;
+    margin: 0;
+    font-family: var(--font-yaldevi), var(--font-noto-sinhala), sans-serif;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.8rem;
+  }
+  .plan-sec-stop :lang(si) {
+    font-family: var(--font-yaldevi), var(--font-noto-sinhala), sans-serif;
+    line-height: 1.8rem;
+  }
+  .plan-sec-stop::before {
+    content: '';
+    position: absolute;
+    top: 0.45rem;
+    left: -2.1rem;
+    width: 0.9rem;
+    height: 0.9rem;
+    border: 2px solid var(--text);
+    border-radius: 50%;
+    background: var(--surface);
+    box-sizing: border-box;
+  }
+  .plan-sec-body {
+    padding: 0.25rem 0 1.25rem;
+  }
+  .plan-sec-body p {
+    margin: 0;
+  }
+  .plan-sec-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .plan-sec[data-state='running'] .plan-sec-state {
+    color: var(--running);
+  }
+  .plan-sec[data-state='closed'] .plan-sec-state {
+    color: var(--closed);
+  }
+  .plan-sec[data-state='limited'] .plan-sec-state {
+    color: var(--accent-text);
+  }
+  .plan-state-icon {
+    flex: none;
+  }
+  .plan-sec-ride {
+    color: var(--accent-text);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .plan-note {
+    max-width: 65ch;
+    margin: 1.25rem 0 0;
+    padding-left: 1rem;
+    border-left: 2px solid var(--line);
+  }
+  .plan-sources-h {
+    margin-top: 1.5rem;
+  }
+  .plan-sources {
+    margin: 0.5rem 0 0;
+    padding-left: 1.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .plan-sources li {
+    margin: 0 0 0.5rem;
+  }
+
+  /* ---------- /plan: the advice ---------- */
+  .plan-section {
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+  }
+  .plan-items {
+    max-width: 65ch;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .plan-items > li {
+    margin: 0 0 0.875rem;
+    padding-left: 1rem;
+    border-left: 2px solid color-mix(in srgb, var(--line) 55%, transparent);
+  }
+  .plan-items p {
+    margin: 0;
+  }
+  .plan-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1.25rem 0 0;
+  }
+  .plan-safety {
+    margin-top: 3.5rem;
+    padding: 1.5rem 1.25rem 1.25rem;
+    border-top: 3px solid var(--line);
+    border-radius: 0 0 0.5rem 0.5rem;
+    background: var(--surface-raised);
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+  }
+  .plan-safety .station-h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-bottom: 0.25rem;
+  }
+  .plan-safety-icon {
+    flex: none;
+    color: var(--accent-text);
+  }
+  .plan-safety-note {
+    margin: 0 0 1rem;
+    color: var(--text-soft);
+    font-size: 0.9375rem;
+  }
+  .plan-safety .plan-items > li {
+    border-left-color: var(--line);
+  }
+
+  /* ---------- /ticket: the souvenir card (fixed colours, the same in light and dark) ---------- */
+  .ticket-panel {
+    display: grid;
+    gap: 2rem;
+    max-width: 66rem;
+    margin: 2.25rem auto 0;
+    padding: 0 1.25rem;
+  }
+  @media (min-width: 60rem) {
+    .ticket-panel {
+      grid-template-columns: minmax(0, 33rem) minmax(0, 1fr);
+      align-items: start;
+      gap: 3rem;
+    }
+  }
+  .ticket-figure {
+    margin: 0;
+  }
+  .ticket-card {
+    position: relative;
+    padding: 1.75rem 1.5rem 1.5rem;
+    border-radius: 1.25rem;
+    background: #f1e3c2;
+    color: #1b2422;
+    text-align: center;
+    box-shadow: 0 2px 0 #d8c49a, 0 18px 40px rgb(0 0 0 / 0.22);
+  }
+  .ticket-card::before {
+    content: '';
+    position: absolute;
+    inset: 0.625rem;
+    border: 1.5px solid #d8c49a;
+    border-radius: 0.75rem;
+    pointer-events: none;
+  }
+  .ticket-card p,
+  .ticket-card dd {
+    margin: 0;
+  }
+  .ticket-header {
+    font-size: clamp(0.625rem, 2.9vw, 0.8125rem);
+    font-weight: 600;
+    letter-spacing: clamp(0.08em, 0.6vw, 0.18em);
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+  .ticket-card .ticket-header-si {
+    font-family: var(--font-yaldevi), var(--font-noto-sinhala), sans-serif;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+  .ticket-rule {
+    height: 2px;
+    margin: 0.75rem 0.5rem;
+    background: #b9862b;
+  }
+  .ticket-rule--double {
+    height: 5px;
+    border-top: 2px solid #b9862b;
+    border-bottom: 1px solid #b9862b;
+    background: none;
+  }
+  .ticket-ornament {
+    display: block;
+    width: 8rem;
+    height: 1.1rem;
+    margin: 0.25rem auto 0.5rem;
+  }
+  .ticket-card .ticket-route-en {
+    font-family: var(--font-yaldevi), sans-serif;
+    font-size: clamp(1.75rem, 7.5vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .ticket-card .ticket-route-si {
+    font-family: var(--font-yaldevi), var(--font-noto-sinhala), sans-serif;
+    font-size: clamp(1.5rem, 6.2vw, 2.125rem);
+    font-weight: 700;
+    line-height: 1.55;
+  }
+  .ticket-card .ticket-route-ta {
+    font-size: clamp(1rem, 4vw, 1.25rem);
+    font-weight: 600;
+    line-height: 1.6;
+  }
+  .ticket-fields {
+    display: grid;
+    gap: 0.625rem;
+    margin: 0.25rem 0 0;
+  }
+  .ticket-label {
+    color: #4d5a55;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .ticket-label :lang(si) {
+    letter-spacing: 0;
+  }
+  .ticket-card .ticket-name,
+  .ticket-card .ticket-date {
+    margin: 0 auto;
+    font-family: var(--font-yaldevi), var(--font-noto-sinhala), sans-serif;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .ticket-card .ticket-name {
+    max-width: 80%;
+    min-height: 2.2rem;
+    border-bottom: 2px dotted #4d5a55;
+    font-size: clamp(1.375rem, 5.5vw, 1.75rem);
+  }
+  .ticket-card .ticket-date {
+    font-size: 1.25rem;
+  }
+  .ticket-card .ticket-name :lang(si),
+  .ticket-card .ticket-date :lang(si) {
+    font-family: var(--font-yaldevi), var(--font-noto-sinhala), sans-serif;
+    line-height: 1.6;
+  }
+  .ticket-stamps {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 0.75rem;
+    margin: 1rem 0 0.75rem;
+    padding: 0;
+    list-style: none;
+  }
+  .ticket-stamps > li {
+    width: calc((100% - 1.5rem) / 3);
+    max-width: 8.5rem;
+  }
+  .ticket-stamp {
+    display: block;
+    border-radius: 50%;
+  }
+  .ticket-stamp--todo:hover .stamp-mark {
+    opacity: 0.75;
+  }
+  .ticket-stamp--todo:focus-visible {
+    outline-offset: 0;
+  }
+  .stamp-mark {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .stamp-mark-name {
+    font-family: var(--font-geist), sans-serif;
+    font-weight: 700;
+  }
+  .ticket-souvenir {
+    margin-top: 0.25rem;
+    font-size: clamp(0.75rem, 3.4vw, 0.9375rem);
+    font-weight: 700;
+    letter-spacing: clamp(0.05em, 0.4vw, 0.12em);
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+  .ticket-card .ticket-souvenir-si {
+    font-size: clamp(0.75rem, 3.4vw, 0.9375rem);
+    font-weight: 600;
+  }
+  .ticket-count {
+    margin-top: 1rem;
+    text-align: center;
+  }
+  .ticket-count-hint {
+    display: block;
+    color: var(--text-soft);
+    font-size: 0.9375rem;
+  }
+
+  /* ---------- /ticket: the controls ---------- */
+  .ticket-controls {
+    display: grid;
+    align-content: start;
+    gap: 2rem;
+  }
+  .ticket-name-field label {
+    display: block;
+    margin-bottom: 0.375rem;
+    font-weight: 600;
+  }
+  .ticket-name-field input {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 24rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 1.5px solid var(--text-soft);
+    border-radius: 0.375rem;
+    background: var(--surface-raised);
+    color: var(--text);
+    font: inherit;
+  }
+  .ticket-hint {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--text-soft);
+    font-size: 0.875rem;
+  }
+  .ticket-keep .station-h3 {
+    margin-bottom: 0.75rem;
+  }
+  .ticket-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+  }
+  .ticket-status {
+    min-height: 1.6em;
+    margin: 0.625rem 0 0;
+    color: var(--text-soft);
+    font-size: 0.9375rem;
+  }
+  /* Takes no room until it has something to say (still in the page, so the live region announces), so no blank
+     band sits under the buttons. */
+  .ticket-status:empty {
+    min-height: 0;
+    margin: 0;
+  }
+  .ticket-confirm > p {
+    margin: 0 0 0.625rem;
+    font-weight: 600;
+  }
+  .ticket-privacy {
+    max-width: 50ch;
+    margin: 0.75rem 0 0;
+    color: var(--text-soft);
+    font-size: 0.9375rem;
+  }
+
+  /* ---------- /about ---------- */
+  .about-body .station-prose p,
+  .about-body > section > p {
+    max-width: 65ch;
+  }
+  .about-body section {
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+  }
+  .about-example {
+    max-width: 65ch;
+    margin: 0 0 1rem;
+    padding: 0.75rem 1rem;
+    border-left: 3px solid var(--line);
+    border-radius: 0 0.375rem 0.375rem 0;
+    background: var(--surface-raised);
+  }
+  .about-example p {
+    margin: 0;
+  }
+  .about-source-group {
+    margin-top: 1.5rem;
+  }
+  .about-sources {
+    margin: 0.375rem 0 0;
+    padding-left: 1.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .about-sources li {
+    margin: 0 0 0.5rem;
+  }
+  .about-credits {
+    max-width: 65ch;
+    margin: 0.25rem 0 1rem;
+    padding: 0;
+    list-style: none;
+  }
+  .about-credits li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.75rem;
+    padding: 0.375rem 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 35%, transparent);
+  }
+  .about-credit-meta {
+    color: var(--text-soft);
+    font-size: 0.9375rem;
+  }
+  .about-note {
+    max-width: 65ch;
+    margin: 0.25rem 0 1.25rem;
+    color: var(--text-soft);
+    font-size: 0.9375rem;
+  }
+  .about-body .station-h3 {
+    margin-top: 1.25rem;
+  }
+  .about-contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+  .about-body .about-no-contact {
+    padding: 0.75rem 1rem;
+    border: 1px dashed var(--line);
+    border-radius: 0.375rem;
+  }
+}

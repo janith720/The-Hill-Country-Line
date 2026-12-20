@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+
+# next.js
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# env (this project uses none)
+.env*
+
+# tests
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+coverage/
+
+# misc
+.DS_Store
+*.log

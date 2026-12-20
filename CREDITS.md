@@ -1,0 +1,141 @@
+# Credits
+
+Udarata: The Hill Country Line is an independent project. It is not affiliated with Sri Lanka Railways and uses no
+railway logo or crest.
+
+## Sources
+
+Every source the site cites, 81 in all, grouped as on the About page. The list is copied from
+`src/data/sources.ts` (grouped by `sourceGroups` in `src/data/about.ts`); update both together.
+
+### The line and its stations
+
+- List of railway stations in Sri Lanka by line (Wikipedia): <https://en.wikipedia.org/wiki/List_of_railway_stations_in_Sri_Lanka_by_line>
+- ශ්‍රී ලංකාවේ දුම්රිය මාර්ගය අනූව දුම්රිය ස්ථාන ලැයිස්තුව (Sinhala Wikipedia): <https://si.wikipedia.org/wiki/ශ්‍රී_ලංකාවේ_දුම්රිය_මාර්ගය_අනූව_දුම්රිය_ස්ථාන_ලැයිස්තුව>
+- Main Line (Sri Lanka) (Wikipedia): <https://en.wikipedia.org/wiki/Main_Line_(Sri_Lanka)>
+- Nanu Oya railway station (Wikipedia): <https://en.wikipedia.org/wiki/Nanu_Oya_railway_station>
+- Nanu Oya (Wikipedia): <https://en.wikipedia.org/wiki/Nanu_Oya>
+- Pattipola railway station (Wikipedia): <https://en.wikipedia.org/wiki/Pattipola_railway_station>
+- Pattipola (Wikipedia): <https://en.wikipedia.org/wiki/Pattipola>
+- Pattipola Tunnel (Wikipedia): <https://en.wikipedia.org/wiki/Pattipola_Tunnel>
+- Demodara railway station (Wikipedia): <https://en.wikipedia.org/wiki/Demodara_railway_station>
+- Badulla railway station (Wikipedia): <https://en.wikipedia.org/wiki/Badulla_railway_station>
+- இலங்கை தொடருந்து போக்குவரத்து (Tamil Wikipedia): <https://ta.wikipedia.org/wiki/இலங்கை_தொடருந்து_போக்குவரத்து>
+- நானு ஓயா (Tamil Wikipedia): <https://ta.wikipedia.org/wiki/நானு_ஓயா>
+- எல்லை (இலங்கை) (Tamil Wikipedia): <https://ta.wikipedia.org/wiki/எல்லை_(இலங்கை)>
+- தெமோதரை (Tamil Wikipedia): <https://ta.wikipedia.org/wiki/தெமோதரை>
+- ஒய்ய (Tamil Wikipedia): <https://ta.wikipedia.org/wiki/ஒய்ய>
+- உடுவரை (Tamil Wikipedia): <https://ta.wikipedia.org/wiki/உடுவரை>
+
+### History and engineering
+
+- Train to Badulla, Aryadasa Ratnasinghe (Sunday Times, 13 Jun 1999): <https://www.sundaytimes.lk/990613/plus12.html>
+- Cameos of the past: First train on line to Badulla from Colombo, K. G. H. Munidasa (Sunday Observer, 1 Feb 2009): <https://archives.sundayobserver.lk/2009/02/01/foc13.asp>
+- Ceylon Government Railway (FIBIS wiki): <https://wiki.fibis.org/w/Ceylon_Government_Railway>
+- The quaint history of Ceylon General Railway, Lopamudra Maitra Bajpai (NewsIn.Asia, 6 Apr 2018): <https://newsin.asia/the-quaint-history-of-ceylon-general-railway/>
+- Demodara Railway Station and Loop (Lankapradeepa, Nov 2023): <https://www.lankapradeepa.com/2023/11/demodara-loop.html>
+- Demodara Railway Loop, engineering marvel of Colonial Era, Arundathie Abeysinghe (eLanka, updated 7 Feb 2024): <https://www.elanka.com.au/demodara-railway-loop-engineering-marvel-of-colonial-era-by-arundathie-abeysinghe/>
+- Chugging down memory track to 'Summit Tunnel', Pattipola, Eng. Priyal de Silva (Sunday Times, 28 Feb 2021): <https://www.sundaytimes.lk/210228/plus/chugging-down-memory-track-to-summit-tunnel-pattipola-433514.html>
+- 40th Anniversary: Post Permanent Remedial Measures to Pattipola Summit Tunnel No 18, Eng. Priyal de Silva (IESL SLEN 52, Mar 2021): <https://iesl.lk/SLEN/52/Pattipola%20Summit%20Tunnel%20No%2018%20-%2040th%20Anniversary.php>
+- Nine Arch Bridge (Wikipedia): <https://en.wikipedia.org/wiki/Nine_Arch_Bridge>
+- Water leak on Nine Arch Bridge in Ella? (Ada Derana, 4 May 2025): <https://www.adaderana.lk/news/108032/water-leak-on-nine-arch-bridge-in-ella>
+
+### The people of the estates
+
+- Sri Lanka: Taking Tea (University of Exeter): <https://takingtea.exeter.ac.uk/histories/sri-lanka/>
+- A museum for Sri Lanka's Malaiyaha Tamils, Smriti Daniel (The Caravan, 1 May 2017): <https://hindi.caravanmagazine.in/lede/museum-sri-lanka-malaiyaha-tamils>
+- 200 Years of Malaiyaha Tamil Labour in Sri Lanka, SALAM & Maynmai (Jamhoor): <https://www.jamhoor.org/read/200-years-of-malaiyaha-tamil-labour-in-sri-lanka>
+- Sri Lanka: Malaiyaha Tamil workers in private tea estates suffer serious labour abuses (Amnesty International, 27 May 2026): <https://www.amnesty.org/en/latest/news/2026/05/sri-lanka-malaiyaha-tamil-workers-in-private-tea-estates-suffer-serious-labour-abuses-new-report/>
+- Ceylon Citizenship Act (Wikipedia): <https://en.wikipedia.org/wiki/Ceylon_Citizenship_Act>
+- Indian Tamils of Sri Lanka (Wikipedia): <https://en.wikipedia.org/wiki/Indian_Tamils_of_Sri_Lanka>
+
+### Places along the way
+
+- Nuwara Eliya (Wikipedia): <https://en.wikipedia.org/wiki/Nuwara_Eliya>
+- Ambewela (Wikipedia): <https://en.wikipedia.org/wiki/Ambewela>
+- Horton Plains National Park (Wikipedia): <https://en.wikipedia.org/wiki/Horton_Plains_National_Park>
+- Clarion call to protect vulnerable Horton Plains NP, Kumudini Hettiarachchi (Sunday Times, 5 Jul 2026): <https://www.sundaytimes.lk/260705/news/clarion-call-to-protect-vulnerable-horton-plains-np-648223.html>
+- Ohiya (Wikipedia): <https://en.wikipedia.org/wiki/Ohiya>
+- Ella, Sri Lanka (Wikipedia): <https://en.wikipedia.org/wiki/Ella,_Sri_Lanka>
+- Exploring Sustainable Ecotourism Practices in Ella, Badulla, D.L.N.K. Munasinghe (Proc. 30th Forestry and Environment Symposium, Univ. of Sri Jayewardenepura, 11 Mar 2026): <https://journals.sjp.ac.lk/index.php/fesympo/article/view/8845>
+- Creating bonds within the country and beyond, Kumudini Hettiarachchi (Sunday Times, 20 Oct 2024): <https://www.sundaytimes.lk/241020/plus/creating-bonds-within-the-country-and-beyond-574432.html>
+- Badulla (Wikipedia): <https://en.wikipedia.org/wiki/Badulla>
+- St. Mark's Church, Badulla (Wikipedia): <https://en.wikipedia.org/wiki/St._Mark%27s_Church,_Badulla>
+- Muthiyangana Raja Maha Vihara (Wikipedia): <https://en.wikipedia.org/wiki/Muthiyangana_Raja_Maha_Vihara>
+- Dunhinda Falls (Wikipedia): <https://en.wikipedia.org/wiki/Dunhinda_Falls>
+
+### The cyclone, the repairs and the line status
+
+- நானுஓயா வரை மட்டுமே ரயில்கள் ஓடும் (Tamil Mirror, 26 Nov 2024): <https://www.tamilmirror.lk/மலையகம்/நானுஓயா-வரை-மட்டுமே-ரயில்கள்-ஓடும்/76-347786>
+- Devastating Cyclone Ditwah Disrupts Railways, Roads, and Power Supply In Sri Lanka (News 1st, 28 Nov 2025): <https://english.newsfirst.lk/2025/11/28/devastating-cyclone-ditwah-disrupts-railways-roads-and-power-supply-in-sri-lanka>
+- Extreme Weather Grounds Trains, Essential Travel Only (News 1st, 28 Nov 2025): <https://www.newsfirst.lk/2025/11/28/extreme-weather-grounds-trains%e2%80%94essential-travel-only>
+- Railways in ruins after Ditwah, Rekha Fonseka (Sunday Times, 7 Dec 2025): <https://www.sundaytimes.lk/251207/news/railways-in-ruins-after-ditwah-623042.html>
+- Train services restored on Badulla-Ambewela and Eastern lines (News 1st, 20 Dec 2025): <https://english.newsfirst.lk/2025/12/20/train-services-restored-on-badulla-ambewela-and-eastern-lines>
+- How Cyclone Ditwah stole the beauty of upcountry railway line, Shantha Chandrasiri (Daily Mirror, 29 Dec 2025): <https://www.dailymirror.lk/news-features/How-Cyclone-Ditwah-stole-the-beauty-of-upcountry-railway-line/131-328878>
+- Upcountry railway line on a slow lifeline to recovery (Sunday Times, 10 May 2026): <https://www.sundaytimes.lk/260510/news/upcountry-railway-line-on-a-slow-lifeline-to-recovery-641509.html>
+- Upcountry Rail Services Restored Between Nanu Oya and Badulla (News 1st, 18 Jun 2026): <https://newsfirst.lk/2026/06/18/upcountry-rail-services-restored-between-nanu-oya-and-badulla>
+- Badulla–Nanu Oya Train Services Resume Today (News 1st, 20 Jun 2026): <https://newsfirst.lk/2026/06/20/badullananu-oya-train-services-resume-today>
+- Train operations resume between Nanu Oya and Ambewela (Hiru News, 20 Jun 2026): <https://hirunews.lk/en/473018/nanuoya-ambewela-train-service-resumes-after-7-months>
+- Main line railway repairs heading for year-end finish (Sunday Times, 2 Aug 2026): <https://www.sundaytimes.lk/260802/news/main-line-railway-repairs-heading-for-year-end-finish-651004.html>
+- Colombo Fort–Peradeniya/Gampola train services to resume Oct. 2 (Newswire, 28 Sep 2026): <https://www.newswire.lk/2026/09/28/peradeniya-gampola-train-services-to-resume-oct-2/>
+- 'Podi Menike' train reaches Peradeniya after Cyclone Ditwah disruption (Ada Derana, 2 Oct 2026): <https://adaderana.lk/news/cmuqnnqne000s356ph09dejzr>
+- Train services between Rambukkana and Peradeniya-Gampola suspended until further notice (Newswire, 25 Oct 2026): <https://www.newswire.lk/t1nc>
+- President says train services will reach Kandy by first quarter of 2027 (Ada Derana, 12 Nov 2026): <https://adaderana.lk/news/251545>
+- Train services to Badulla expected to resume by January 15 (Newswire, 4 Dec 2026): <https://www.newswire.lk/hl1m>
+- Badulla rail services to resume by 15 January (Daily FT, 5 Dec 2026): <https://www.ft.lk/news/Badulla-rail-services-to-resume-by-15-January/56-801075>
+- Landslides disrupt train services on up-country railway line (Ada Derana, 8 Dec 2026): <https://adaderana.lk/news/252967>
+- Train services between Nanu Oya and Badulla resume following earth slip (Ada Derana, 9 Dec 2026): <https://adaderana.lk/news/253019>
+- Train services between Nanu Oya and Badulla return to normal (The Morning, 9 Dec 2026): <https://www.themorning.lk/articles/lWUe59WoGk278XLHrKpt>
+- Is the Train Running? Sri Lanka Railway Line Status Today (SL Railway Forum, updated 19 Dec 2026 10:56): <https://www.slrailwayforum.com/guides/train-status>
+
+### Travel, booking and safety
+
+- Sri Lanka by Train: A First-Timer's Guide to Colombo, Kandy and Ella (Colombo Telegraph, 14 Dec 2026): <https://www.colombotelegraph.com/index.php/sri-lanka-by-train-a-first-timers-guide-to-colombo-kandy-and-ella/>
+- Nanu Oya to Ella Train: Times, Status, Tickets (Serendib Atlas, updated 27 Oct 2026): <https://serendibatlas.com/guides/nanu-oya-to-ella-train>
+- Kandy to Nuwara Eliya from 3h (2026) (Gecko Routes): <https://www.geckoroutes.com/sri-lanka/kandy-to-nuwara-eliya/>
+- Colombo to Nuwara Eliya from 4.5h (2026) (Gecko Routes): <https://www.geckoroutes.com/sri-lanka/colombo-to-nuwara-eliya/>
+- Train from Colombo to Tea Country on Sri Lanka Railways (Seat61, updated 10 Jun 2026): <https://www.seat61.com/SriLanka.htm>
+- Kandy to Ella train (Salt in our Hair): <https://www.saltinourhair.com/sri-lanka/kandy-ella-train/>
+- Sri Lanka train journeys (Responsible Travel): <https://www.responsibletravel.com/holidays/railway-journeys/travel-guide/sri-lanka>
+- Sri Lanka Railway Online seats booking (official): <https://seatreservation.railway.gov.lk/mtktwebslr/>
+- Sri Lanka Railway Online seats booking: FAQ (official): <https://seatreservation.railway.gov.lk/mtktwebslr/faq>
+- Railway Dept. introduces hotline to obtain info & lodge complaints (Ada Derana, 13 Jul 2022): <https://adaderana.lk/news/83612/railway-dept-introduces-hotline-to-obtain-info-lodge-complaints>
+- Nuwara Eliya climate: seasons, when to go (Climates to Travel): <https://climatestotravel.com/climate/sri-lanka/nuwara-eliya>
+- Badulla climate: seasons, when to go (Climates to Travel): <https://climatestotravel.com/climate/sri-lanka/badulla>
+- Heavy influx of tourists to nine arch bridge (Daily Mirror, 22 Aug 2024): <https://dailymirror.lk/amp/breaking-news/Heavy-influx-of-tourists-to-nine-arch-bridge/108-290088>
+- No footboard riding allowed, no liability for accidents: Railways Department (Daily Mirror, 25 Apr 2024): <https://www.dailymirror.lk/front-page/No-footboard-riding-allowed-no-liability-for-accidents-Railways-Department/238-281346>
+- Russian tourist dies after falling from Badulla-Colombo train when taking selfie (Daily Mirror, 19 Feb 2025): <https://www.dailymirror.lk/breaking-news/Russian-tourist-dies-after-falling-from-Badulla-Colombo-train-when-taking-selfie/108-302727>
+- Selfie 'death-traps' on the upcountry railway need addressing, say tourist guides (Sunday Times, 2 Mar 2025): <https://www.sundaytimes.lk/250302/news/selfie-death-traps-on-the-upcountry-railway-need-addressing-say-tourist-guides-589262.html>
+
+## Map data
+
+Station positions on the route map: © OpenStreetMap contributors, available under the Open Database License
+(<https://www.openstreetmap.org/copyright>).
+
+## Fonts
+
+All four are released under the SIL Open Font License 1.1 (<https://openfontlicense.org>) and served through Google
+Fonts with `next/font`.
+
+- Yaldevi (headings and signs): <https://fonts.google.com/specimen/Yaldevi>
+- Geist (body text): <https://fonts.google.com/specimen/Geist>
+- Noto Sans Sinhala (Sinhala text): <https://fonts.google.com/noto/specimen/Noto+Sans+Sinhala>
+- Noto Sans Tamil (Tamil names): <https://fonts.google.com/noto/specimen/Noto+Sans+Tamil>
+
+## Software
+
+Runtime dependencies, with the licence given in each package's `package.json`:
+
+| Package | Version | Licence |
+| --- | --- | --- |
+| Next.js (`next`) | 16.5.3 | MIT |
+| React (`react`, `react-dom`) | 19.3.1 | MIT |
+| three.js (`three`) | 0.187.0 | MIT |
+| React Three Fiber (`@react-three/fiber`) | 9.8.2 | MIT |
+| drei (`@react-three/drei`) | 10.7.9 | MIT |
+| React Postprocessing (`@react-three/postprocessing`) | 3.2.2 | MIT |
+| postprocessing | 6.39.6 | Zlib |
+| Motion (`motion`) | 15.0.3 | MIT |
+| Tailwind CSS (`tailwindcss`, `@tailwindcss/turbopack`) | 4.3.5 | MIT |
+
+Development tools: TypeScript (Apache-2.0), ESLint (MIT), Vitest (MIT) and Playwright (Apache-2.0).
